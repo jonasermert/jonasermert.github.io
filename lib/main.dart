@@ -75,7 +75,7 @@ class App extends ConsumerWidget {
         );
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
-      title: 'Jonas Ermert · Flutter & Dart',
+      title: 'Jonas Portfolio',
       routerConfig: router,
       theme: ThemeData(
         fontFamily: 'DM Sans',
