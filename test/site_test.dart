@@ -12,9 +12,7 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: App()));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    expect(find.text('Software Factory'), findsOneWidget);
-    await tester.tap(find.text('Projekte ansehen'));
-    await tester.pumpAndSettle();
+    expect(find.byType(FilledButton), findsNothing);
     for (final name in ['Software Factory', 'Expensee', 'Blog App']) {
       expect(find.text(name), findsOneWidget);
     }

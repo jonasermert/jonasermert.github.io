@@ -126,19 +126,12 @@ TextStyle style(
   height: height,
 );
 
-class Portfolio extends ConsumerStatefulWidget {
+class Portfolio extends ConsumerWidget {
   final bool en;
   const Portfolio({super.key, required this.en});
-  @override
-  ConsumerState<Portfolio> createState() => _PortfolioState();
-}
-
-class _PortfolioState extends ConsumerState<Portfolio> {
-  final section = GlobalKey();
 
   @override
-  Widget build(BuildContext context) {
-    final en = widget.en;
+  Widget build(BuildContext context, WidgetRef ref) {
     String tr(String de, String eng) => en ? eng : de;
     final c = Theme.of(context).colorScheme;
     final fg = c.onSurface, muted = fg.withValues(alpha: .72);
@@ -179,37 +172,6 @@ class _PortfolioState extends ConsumerState<Portfolio> {
             'I build software for web and mobile. I also make tools that help me keep track of tests and code reviews across my projects.',
           ),
           style: style(small ? 18 : 21, color: muted, height: 1.45),
-        ),
-        const SizedBox(height: 26),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            FilledButton.icon(
-              style: FilledButton.styleFrom(
-                backgroundColor: gold,
-                foregroundColor: night,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(7),
-                ),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 19,
-                ),
-              ),
-              onPressed: () => Scrollable.ensureVisible(
-                section.currentContext!,
-                duration: const Duration(milliseconds: 450),
-                curve: Curves.easeOut,
-              ),
-              label: Text(
-                tr('Projekte ansehen', 'View projects'),
-                style: style(16, bold: true),
-              ),
-              icon: const Icon(Icons.arrow_downward, size: 18),
-            ),
-          ],
         ),
       ],
     );
@@ -299,7 +261,6 @@ class _PortfolioState extends ConsumerState<Portfolio> {
                   ),
                   line,
                   Padding(
-                    key: section,
                     padding: const EdgeInsets.symmetric(vertical: 28),
                     child: Text(
                       tr('Ausgewählte Projekte', 'Selected projects'),
