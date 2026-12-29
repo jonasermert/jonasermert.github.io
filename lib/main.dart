@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -66,12 +67,11 @@ final router = GoRouter(
         path: path,
         builder: (context, state) => Portfolio(en: path == '/'),
       ),
-    // English used to live here. Keep old links working.
-    GoRoute(path: '/en', redirect: (context, state) => '/'),
   ],
 );
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  usePathUrlStrategy();
   SharedPreferences? stored;
   try {
     stored = await SharedPreferences.getInstance();

@@ -28,7 +28,7 @@ void main() {
     await tester.tap(find.text('DE'));
     await tester.pumpAndSettle();
     expect(find.text('Ausgewählte Projekte'), findsOneWidget);
-    router.go('/en');
+    await tester.tap(find.text('EN'));
     await tester.pumpAndSettle();
     expect(find.text('Selected projects'), findsOneWidget);
     expect(tester.takeException(), isNull);
