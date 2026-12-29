@@ -72664,7 +72664,7 @@ n=r.aiV(p,s?B.nw:B.ns,o,q)
 r=$.aDb()
 q=n.to
 if(q==null){q=n.q
-if(q==null)q=n.k3}return new A.y4(r,"Jonas Ermert \xb7 Flutter & Dart",A.tJ(m,n,q,"DM Sans",n.k2,m),!1,m)}}
+if(q==null)q=n.k3}return new A.y4(r,"Jonas Portfolio",A.tJ(m,n,q,"DM Sans",n.k2,m),!1,m)}}
 A.GT.prototype={
 c3(){var s=A.c([],t.ha),r=this.au()
 s=new A.wf(A.n(t.o8,t.I0),s,r,this,B.ad)
