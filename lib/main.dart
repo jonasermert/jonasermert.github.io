@@ -61,11 +61,13 @@ class Dark extends Notifier<bool> {
 final dark = NotifierProvider<Dark, bool>(Dark.new);
 final router = GoRouter(
   routes: [
-    for (final path in ['/', '/en'])
+    for (final path in ['/', '/de'])
       GoRoute(
         path: path,
-        builder: (context, state) => Portfolio(en: path == '/en'),
+        builder: (context, state) => Portfolio(en: path == '/'),
       ),
+    // English used to live here. Keep old links working.
+    GoRoute(path: '/en', redirect: (context, state) => '/'),
   ],
 );
 Future<void> main() async {
@@ -216,7 +218,7 @@ class Portfolio extends ConsumerWidget {
                         else
                           link('GitHub', github, Icons.north_east),
                         TextButton(
-                          onPressed: () => context.go(en ? '/' : '/en'),
+                          onPressed: () => context.go(en ? '/de' : '/'),
                           child: Text(
                             en ? 'DE' : 'EN',
                             style: style(14, mono: true, color: fg),

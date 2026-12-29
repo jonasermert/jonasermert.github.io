@@ -1,6 +1,6 @@
 # Jonas Portfolio
 
-[Portfolio](https://jonasermert.github.io/Jonas-Portfolio/) · [English](https://jonasermert.github.io/Jonas-Portfolio/#/en)
+[Portfolio](https://jonasermert.github.io/Jonas-Portfolio/) · [Deutsch](https://jonasermert.github.io/Jonas-Portfolio/#/de)
 
 A bilingual Flutter Web portfolio showcasing Software Factory, Expensee and Blog App. Riverpod manages the theme and GitHub snapshot. GoRouter handles language routes.
 

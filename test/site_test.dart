@@ -21,10 +21,14 @@ void main() {
     tester.view.physicalSize = const Size(1280, 2000);
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.dark_mode_outlined), findsOneWidget);
-    await tester.tap(find.byTooltip('Design wechseln'));
+    await tester.tap(find.byTooltip('Toggle theme'));
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.light_mode_outlined), findsOneWidget);
-    await tester.tap(find.text('EN'));
+    expect(find.text('Selected projects'), findsOneWidget);
+    await tester.tap(find.text('DE'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ausgewählte Projekte'), findsOneWidget);
+    router.go('/en');
     await tester.pumpAndSettle();
     expect(find.text('Selected projects'), findsOneWidget);
     expect(tester.takeException(), isNull);
