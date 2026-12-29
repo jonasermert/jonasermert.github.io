@@ -4,9 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jonas_portfolio/main.dart';
 
 void main() {
-  testWidgets('Narrow layout, search, filters, language and theme', (
-    tester,
-  ) async {
+  testWidgets('Narrow layout, projects, language and theme', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(320, 840);
     addTearDown(tester.view.reset);
@@ -16,18 +14,11 @@ void main() {
     expect(find.text('Software Factory'), findsOneWidget);
     await tester.tap(find.text('Projekte ansehen'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Dart'));
-    await tester.pumpAndSettle();
-    expect(find.text('Expensee'), findsNothing);
-    await tester.enterText(find.byType(TextField), 'Hive');
-    await tester.pumpAndSettle();
-    expect(find.text('Blog App'), findsOneWidget);
-    expect(find.text('Software Factory'), findsNothing);
-    await tester.enterText(find.byType(TextField), 'no-result');
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Keine Treffer · Filter zurücksetzen'));
-    await tester.pumpAndSettle();
-    expect(find.text('Expensee'), findsOneWidget);
+    for (final name in ['Software Factory', 'Expensee', 'Blog App']) {
+      expect(find.text(name), findsOneWidget);
+    }
+    expect(find.byType(TextField), findsNothing);
+    expect(find.byType(ChoiceChip), findsNothing);
     tester.view.physicalSize = const Size(1280, 2000);
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Design wechseln'));

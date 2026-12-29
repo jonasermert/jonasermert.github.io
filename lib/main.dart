@@ -1,9 +1,11 @@
 import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import 'landscape.dart';
 
 const github = 'https://github.com/jonasermert';
@@ -111,13 +113,6 @@ class Portfolio extends ConsumerStatefulWidget {
 
 class _PortfolioState extends ConsumerState<Portfolio> {
   final section = GlobalKey();
-  final search = TextEditingController();
-  String language = '';
-  @override
-  void dispose() {
-    search.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -129,16 +124,6 @@ class _PortfolioState extends ConsumerState<Portfolio> {
     final w = MediaQuery.sizeOf(context).width;
     final wide = w >= 860;
     final small = w < 600;
-    final query = search.text.trim().toLowerCase();
-    final matches = projects
-        .where(
-          (p) =>
-              p.stack.startsWith(language) &&
-              '${p.name} ${p.repo} ${p.stack} ${p.en} ${p.de}'
-                  .toLowerCase()
-                  .contains(query),
-        )
-        .toList();
     Widget label(String s) =>
         Text(s, style: style(12, mono: true, color: muted));
     Widget link(String title, String url, IconData icon) => TextButton.icon(
@@ -209,25 +194,6 @@ class _PortfolioState extends ConsumerState<Portfolio> {
     final art = AspectRatio(
       aspectRatio: 480 / 330,
       child: CustomPaint(painter: Landscape(fg, c.surface)),
-    );
-    final input = SizedBox(
-      width: small ? double.infinity : 216,
-      child: TextField(
-        controller: search,
-        onChanged: (_) => setState(() {}),
-        decoration: InputDecoration(
-          isDense: true,
-          border: const OutlineInputBorder(),
-          prefixIcon: const Icon(Icons.search, size: 19),
-          hintText: tr('Projekte suchen', 'Search projects'),
-          suffixIcon: query.isEmpty
-              ? null
-              : IconButton(
-                  onPressed: () => setState(search.clear),
-                  icon: const Icon(Icons.clear, size: 17),
-                ),
-        ),
-      ),
     );
     return Scaffold(
       body: SafeArea(
@@ -313,61 +279,13 @@ class _PortfolioState extends ConsumerState<Portfolio> {
                   Padding(
                     key: section,
                     padding: const EdgeInsets.symmetric(vertical: 28),
-                    child: Wrap(
-                      spacing: 18,
-                      runSpacing: 16,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(
-                          tr('Ausgewählte Projekte', 'Selected projects'),
-                          style: style(small ? 28 : 36, bold: true),
-                        ),
-                        label('0${matches.length} / 03'),
-                      ],
+                    child: Text(
+                      tr('Ausgewählte Projekte', 'Selected projects'),
+                      style: style(small ? 28 : 36, bold: true),
                     ),
                   ),
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 12,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      for (final lang in ['', 'Dart', 'JavaScript'])
-                        ChoiceChip(
-                          showCheckmark: false,
-                          selectedColor: gold,
-                          label: Text(
-                            lang.isEmpty ? tr('Alle', 'All') : lang,
-                            style: style(
-                              14,
-                              bold: true,
-                              color: language == lang ? night : fg,
-                            ),
-                          ),
-                          selected: language == lang,
-                          onSelected: (_) => setState(() => language = lang),
-                        ),
-                      input,
-                    ],
-                  ),
-                  const SizedBox(height: 24),
                   line,
-                  if (matches.isEmpty)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 40),
-                      child: TextButton(
-                        onPressed: () => setState(() {
-                          language = '';
-                          search.clear();
-                        }),
-                        child: Text(
-                          tr(
-                            'Keine Treffer · Filter zurücksetzen',
-                            'No results · Reset filters',
-                          ),
-                        ),
-                      ),
-                    ),
-                  for (final p in matches) ...[
+                  for (final p in projects) ...[
                     InkWell(
                       onTap: () => launchUrl(
                         Uri.parse('$github/${p.repo}'),

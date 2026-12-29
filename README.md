@@ -2,7 +2,7 @@
 
 [Portfolio](https://jonasermert.github.io/Jonas-Portfolio/) · [English](https://jonasermert.github.io/Jonas-Portfolio/#/en)
 
-A bilingual Flutter Web portfolio showcasing Software Factory, Expensee and Blog App. Riverpod manages the theme and GitHub snapshot. GoRouter handles language routes. Project search and language filters work entirely in the browser.
+A bilingual Flutter Web portfolio showcasing Software Factory, Expensee and Blog App. Riverpod manages the theme and GitHub snapshot. GoRouter handles language routes.
 
 ## Local development
 
