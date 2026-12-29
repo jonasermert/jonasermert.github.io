@@ -1,6 +1,6 @@
 # Jonas Portfolio
 
-[Portfolio](https://jonasermert.github.io/Jonas-Portfolio/) · [Deutsch](https://jonasermert.github.io/Jonas-Portfolio/de)
+[Portfolio](https://jonasermert.github.io/) · [Deutsch](https://jonasermert.github.io/de)
 
 A bilingual Flutter Web portfolio showcasing Software Factory, Expensee and Blog App. Riverpod manages the theme and GitHub snapshot. GoRouter handles language routes.
 
@@ -24,7 +24,7 @@ The stats step is optional. It updates only the public repository and follower c
 GitHub Pages serves the `gh-pages` branch, which holds only the built site. To publish a change, build with the commands below and push the contents of build/web, including an empty `.nojekyll` file, to that branch. The copy named de.html lets GitHub Pages open /de directly.
 
 ```sh
-flutter build web --release --no-web-resources-cdn --base-href /Jonas-Portfolio/
+flutter build web --release --no-web-resources-cdn
 sed 's/<html lang="en">/<html lang="de">/' build/web/index.html > build/web/de.html
 ```
 
