@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de">
+<head>
+<base href="$FLUTTER_BASE_HREF">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonas Ermert · Flutter &amp; Dart · Erfurt</title>
+<meta name="description" content="Softwareentwickler in Erfurt. Entdecke Software Factory, Expensee und Blog App mit Flutter, Dart und React.">
+<meta name="theme-color" content="#10100f">
+<style>body{background:#10100f;color:#f5c451;font:18px system-ui}a{color:inherit}</style>
+</head>
+<body>
+<noscript>Jonas Ermert · <a href="https://github.com/jonasermert">GitHub</a></noscript>
+<script>
+{{flutter_js}}
+{{flutter_build_config}}
+// Keep the app entry point in sync with this HTML across cached releases.
+const revision = {{flutter_service_worker_version}};
+for (const build of _flutter.buildConfig.builds) {
+  if (build.mainJsPath) build.mainJsPath += "?v=" + revision;
+}
+_flutter.loader.load();
+</script>
+</body></html>
