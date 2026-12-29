@@ -256,10 +256,6 @@ class _PortfolioState extends ConsumerState<Portfolio> {
                             style: style(18, bold: true, color: night),
                           ),
                         ),
-                        if (w > 480) ...[
-                          const SizedBox(width: 12),
-                          Text('Jonas Ermert', style: style(20, bold: true)),
-                        ],
                         const Spacer(),
                         if (w < 420)
                           IconButton(
