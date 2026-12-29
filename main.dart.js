@@ -63675,7 +63675,7 @@ A.Lp.prototype={
 X(b0){var s,r,q,p,o,n,m,l,k,j,i,h,g,f=this,e=null,d="https://github.com/jonasermert",c=f.a.d,b=new A.aaM(c),a=A.a5(b0).ax,a0=a.k3,a1=a0.am(0.72),a2=f.gPB(),a3=A.as_(a2.Ds($.arD(),t.QW),t.a),a4=a3==null?e:a3.b.a,a5=A.dh(b0,B.PM,t.w).w.a.a,a6=a5>=860,a7=a5<600,a8=new A.aaJ(a1),a9=new A.aaK(a0)
 a3=b.$2("Hallo, ich bin","Hi, I\u2019m")
 a3=A.ake(A.hB(a3,e,e,A.lp(a7?44:68,!0,e,1.04,!1)),B.kz)
-s=A.ake(A.hB("Jonas Ermert.",e,e,A.lp(a7?54:78,!0,e,1.04,!1)),B.kz)
+s=A.ake(A.hB("Jonas.",e,e,A.lp(a7?54:78,!0,e,1.04,!1)),B.kz)
 r=b.$2("Ich entwickle Software f\xfcr Web und Mobile. F\xfcr meine eigenen Projekte baue ich auch Werkzeuge, die Tests und Code-Reviews \xfcbersichtlicher machen.","I build software for web and mobile. I also make tools that help me keep track of tests and code reviews across my projects.")
 r=A.hB(r,e,e,A.lp(a7?18:21,!1,a1,1.45,!1))
 q=A.atM(B.c5,B.di,B.B3,new A.cD(A.Qi(7),B.u),e)
