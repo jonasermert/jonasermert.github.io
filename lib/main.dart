@@ -44,7 +44,7 @@ final stats = FutureProvider<Map<String, dynamic>>(
 
 class Dark extends Notifier<bool> {
   @override
-  bool build() => true;
+  bool build() => false;
   void toggle() => state = !state;
 }
 

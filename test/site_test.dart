@@ -21,9 +21,10 @@ void main() {
     expect(find.byType(ChoiceChip), findsNothing);
     tester.view.physicalSize = const Size(1280, 2000);
     await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.dark_mode_outlined), findsOneWidget);
     await tester.tap(find.byTooltip('Design wechseln'));
     await tester.pumpAndSettle();
-    expect(find.byIcon(Icons.dark_mode_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.light_mode_outlined), findsOneWidget);
     await tester.tap(find.text('EN'));
     await tester.pumpAndSettle();
     expect(find.text('Selected projects'), findsOneWidget);
