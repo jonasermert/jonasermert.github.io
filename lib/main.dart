@@ -163,9 +163,12 @@ class _PortfolioState extends ConsumerState<Portfolio> {
           ],
         ),
         const SizedBox(height: 23),
-        Text(
-          tr('Hi, ich bin', 'Hi, I’m'),
-          style: style(small ? 44 : 68, bold: true, height: 1.04),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            tr('Hallo, ich bin', 'Hi, I’m'),
+            style: style(small ? 44 : 68, bold: true, height: 1.04),
+          ),
         ),
         FittedBox(
           fit: BoxFit.scaleDown,
@@ -177,8 +180,8 @@ class _PortfolioState extends ConsumerState<Portfolio> {
         const SizedBox(height: 22),
         Text(
           tr(
-            'Ich entwickle Apps mit Flutter und Dart. Für meine eigenen Projekte baue ich auch Werkzeuge, die Tests und Code-Reviews übersichtlicher machen.',
-            'I build apps with Flutter and Dart. I also make tools that help me keep track of tests and code reviews across my projects.',
+            'Ich entwickle Software für Web und Mobile. Für meine eigenen Projekte baue ich auch Werkzeuge, die Tests und Code-Reviews übersichtlicher machen.',
+            'I build software for web and mobile. I also make tools that help me keep track of tests and code reviews across my projects.',
           ),
           style: style(small ? 18 : 21, color: muted, height: 1.45),
         ),
