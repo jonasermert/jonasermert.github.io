@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:jonas_portfolio/main.dart';
 
 void main() {
@@ -29,5 +30,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Selected projects'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Theme choice survives a reload', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    Future<void> load() async {
+      SharedPreferences.resetStatic();
+      final stored = await SharedPreferences.getInstance();
+      await tester.pumpWidget(
+        ProviderScope(
+          key: UniqueKey(),
+          overrides: [prefs.overrideWithValue(stored)],
+          child: const App(),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await load();
+    expect(find.byIcon(Icons.dark_mode_outlined), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.dark_mode_outlined));
+    await tester.pumpAndSettle();
+    await load();
+    expect(find.byIcon(Icons.light_mode_outlined), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.light_mode_outlined));
+    await tester.pumpAndSettle();
+    await load();
+    expect(find.byIcon(Icons.dark_mode_outlined), findsOneWidget);
   });
 }

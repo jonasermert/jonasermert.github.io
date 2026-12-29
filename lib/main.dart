@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'landscape.dart';
@@ -42,10 +43,19 @@ final stats = FutureProvider<Map<String, dynamic>>(
   (ref) async => jsonDecode(await rootBundle.loadString('data/stats.json')),
 );
 
+/// Null when the browser blocks storage. The theme then resets on reload.
+final prefs = Provider<SharedPreferences?>((ref) => null);
+
+// web/index.html reads the same key to color the page while it loads.
+const darkKey = 'jonas_portfolio.dark';
+
 class Dark extends Notifier<bool> {
   @override
-  bool build() => false;
-  void toggle() => state = !state;
+  bool build() => ref.watch(prefs)?.getBool(darkKey) ?? false;
+  void toggle() {
+    state = !state;
+    ref.read(prefs)?.setBool(darkKey, state);
+  }
 }
 
 final dark = NotifierProvider<Dark, bool>(Dark.new);
@@ -58,7 +68,19 @@ final router = GoRouter(
       ),
   ],
 );
-void main() => runApp(const ProviderScope(child: App()));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  SharedPreferences? stored;
+  try {
+    stored = await SharedPreferences.getInstance();
+  } catch (_) {}
+  runApp(
+    ProviderScope(
+      overrides: [prefs.overrideWithValue(stored)],
+      child: const App(),
+    ),
+  );
+}
 
 class App extends ConsumerWidget {
   const App({super.key});

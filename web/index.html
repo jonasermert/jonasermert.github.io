@@ -10,7 +10,13 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Portfolio von Jonas: Software für Web und Mobile. Entdecke Software Factory, Expensee und Blog App.">
 <meta name="theme-color" content="#f8f8f6">
-<style>body{background:#f8f8f6;color:#10100f;font:18px system-ui}a{color:inherit}</style>
+<style>body{background:#f8f8f6;color:#10100f;font:18px system-ui}a{color:inherit}.dark body{background:#10100f;color:#f8f8f6}</style>
+<script>
+// Match the saved theme while the app loads.
+try {
+  if (localStorage.getItem('flutter.jonas_portfolio.dark') === 'true') document.documentElement.className = 'dark';
+} catch (_) {}
+</script>
 </head>
 <body>
 <noscript>Jonas · <a href="https://github.com/jonasermert">GitHub</a></noscript>
