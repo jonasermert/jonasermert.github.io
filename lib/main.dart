@@ -146,7 +146,7 @@ class _PortfolioState extends ConsumerState<Portfolio> {
         FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
-            'Jonas Ermert.',
+            'Jonas.',
             style: style(small ? 54 : 78, bold: true, height: 1.04),
           ),
         ),
