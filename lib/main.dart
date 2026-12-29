@@ -151,18 +151,6 @@ class _PortfolioState extends ConsumerState<Portfolio> {
     final hero = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Container(width: 9, height: 9, color: gold),
-            const SizedBox(width: 10),
-            Flexible(
-              child: label(
-                tr('SOFTWAREENTWICKLER', 'SOFTWARE DEVELOPER') + '  /  ERFURT',
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 23),
         FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
